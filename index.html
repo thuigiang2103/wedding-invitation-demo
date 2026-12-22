@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Henry &amp; Clara wedding invitation</title>
+<meta name="claude:search" content="Mobile-first online wedding invitation demo for a fictional couple. Guests open an animated curtain, see the date, countdown, schedule, dress code and album, and fill in an RSVP form. Burgundy and cream design with illustrated scenes.">
+<meta name="description" content="Online wedding invitation demo: personal guest links, countdown, schedule, album and RSVP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="intro" id="intro" role="dialog" aria-label="Open the invitation">
+  <div class="half left"></div><div class="half right"></div>
+  <div class="intro-inner">
+    <img class="intro-crest intro-seal" src="assets/seal-ivory.png" alt="H and C wax seal">
+    <p class="intro-eyebrow">WEDDING INVITATION</p>
+    <p class="intro-guest" id="introGuest" hidden></p>
+    <div class="intro-names"><span class="tx">Henry</span><span class="i-amp">&amp;</span><span class="tx">Clara</span></div>
+    <p class="intro-date" data-date></p>
+    <button type="button" class="intro-btn" id="introBtn">Tap to open</button>
+  </div>
+</div>
+
+<main class="stage">
+  <section class="page" aria-label="Save the date">
+    <div class="cover-body lace">
+      <img class="bfly b1" src="assets/butterfly-1.webp" alt="">
+      <img class="ribbon ribbon2" src="assets/ribbon.webp" alt="">
+      <img class="ribbon" src="assets/ribbon.webp" alt="">
+      <div class="arch">
+        <h1 class="std std2"><img class="std-img" src="assets/save-the-date.png" alt="Save the date" width="315" height="80"></h1>
+        <div class="envelope env2" role="img" aria-label="Envelope with two pictures">
+          <img class="e-back" src="assets/envelope-back.webp" alt="">
+          <div class="e-photo e-p1"><img src="assets/photo-arch.svg" alt=""></div>
+          <div class="e-photo e-p2"><img src="assets/photo-sunset.svg" alt=""></div>
+          <img class="e-front" src="assets/envelope-front.webp" alt="">
+          <img class="e-seal" src="assets/seal-red.webp" alt="">
+        </div>
+      </div>
+      <img class="bfly b2" src="assets/butterfly-2.webp" alt="">
+      <div class="invite-guest">
+        <p class="ig-1">You are warmly invited</p>
+        <p class="ig-2" id="guestName" hidden></p>
+      </div>
+      <img class="emb-p1" src="assets/flowers-bottom.webp" alt="">
+    </div>
+  </section>
+
+  <section class="page hearts" aria-label="Cover picture">
+    <img class="bg" src="assets/photo-hero.svg" alt="Illustration of the couple at sunset">
+    <div class="shade-top"></div><div class="shade"></div>
+    <div class="top"><div class="script"><img class="ti" src="assets/two-hearts.png" alt="Two hearts, one story" width="262" height="45"></div></div>
+    <div class="bottom"><div class="date" data-date></div><h2 aria-label="Henry and Clara"><span class="tx">Henry</span><span class="amp">&amp;</span><span class="tx">Clara</span></h2></div>
+  </section>
+
+  <section class="page invite" aria-label="Invitation">
+    <img class="frm frm-top" src="assets/frame.webp" alt="">
+    <img class="frm frm-bot" src="assets/frame.webp" alt="">
+    <div class="families">
+      <div><h3>GROOM</h3><p>Son of Robert<br>&amp; Helen Ashford</p></div>
+      <div class="rule"></div>
+      <div><h3>BRIDE</h3><p>Daughter of James<br>&amp; Anna Whitlock</p></div>
+    </div>
+    <p class="lead" id="lead"></p>
+    <div class="crest2" role="img" aria-label="H and C monogram"><img src="assets/crest-ivory.webp" alt=""><span class="mono"><span class="m-h">H</span><span class="m-amp">&amp;</span><span class="m-c">C</span></span></div>
+    <h2 class="names" aria-label="Henry and Clara"><span class="tx">Henry</span><span class="and">&amp;</span><span class="tx">Clara</span></h2>
+    <div class="when" id="when"></div>
+    <div class="dateline"><div class="side" id="month"></div><div class="day" id="day"></div><div class="side" id="year"></div></div>
+    <div class="venue"><h4 id="venue"></h4><p id="address"></p></div>
+    <a class="map" id="map" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>GET DIRECTIONS</a>
+  </section>
+
+  <section class="page time-page" aria-label="Date and countdown">
+    <div class="special">
+      <h2 class="sp-title" id="calYear"></h2>
+      <p class="sp-month"><img class="ti" src="assets/december.png" alt="December" width="162" height="41"></p>
+      <table class="cal" id="cal"></table>
+    </div>
+    <div class="endcount">
+      <p class="caps-sub">COUNTING DOWN TO THE BIG DAY</p>
+      <div class="count" id="count">
+        <div class="u"><span class="n">00</span><span class="l">Days</span></div>
+        <div class="u"><span class="n">00</span><span class="l">Hours</span></div>
+        <div class="u"><span class="n">00</span><span class="l">Mins</span></div>
+        <div class="u"><span class="n">00</span><span class="l">Secs</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page timeline-sec" aria-label="Schedule">
+    <div class="timeline-page lace">
+      <div class="hc-crest mono-light small" role="img" aria-label="H and C monogram"><img src="assets/crest-ivory.webp" alt=""><span class="hc"><span class="h">H</span><span class="a">&amp;</span><span class="c">C</span></span></div>
+      <img class="emb-top" src="assets/flowers-top.webp" alt="">
+      <h2 class="script-title vn-script"><span class="tx">Our wedding day</span></h2><div class="divider" aria-hidden="true"><span></span><svg viewBox="0 0 14 14"><path d="M7 1l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="currentColor"/></svg><span></span></div>
+      <div class="tl-group"><h3 id="tlTitle"></h3><div class="tl" id="timeline"></div></div>
+      <div class="dress">
+        <img class="emb-bot" src="assets/flowers-bottom.webp" alt="">
+        <h2 class="script-title vn-script"><img class="ti" src="assets/dress-code.png" alt="Dress code" width="127" height="30"></h2>
+        <p class="caps-sub">SUGGESTED COLOURS</p>
+        <ul class="swatches" aria-label="Burgundy, plum, sage, dusty rose, cream"><li style="background:#4b1e26"></li><li style="background:#7a3440"></li><li style="background:#8e9475"></li><li style="background:#c9a9a6"></li><li style="background:#e6dccb"></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="page lace" aria-label="The couple">
+    <div class="couple">
+      <div class="hc-crest mono-dark small couple-crest" role="img" aria-label="H and C monogram"><img src="assets/crest-burgundy.webp" alt=""><span class="hc"><span class="h">H</span><span class="a">&amp;</span><span class="c">C</span></span></div>
+      <div class="pol g"><img src="assets/photo-groom.svg" alt="Illustration of the groom"></div>
+      <div class="who g"><span class="s">Groom</span><span class="c">HENRY</span></div>
+      <div class="pol b"><img src="assets/photo-bride.svg" alt="Illustration of the bride"></div>
+      <div class="who b"><span class="s">Bride</span><span class="c">CLARA</span></div>
+    </div>
+  </section>
+
+  <section class="page lace album-page" aria-label="Album">
+    <div class="story album-head"><div class="hc-crest mono-light small" role="img" aria-label="H and C monogram"><img src="assets/crest-ivory.webp" alt=""><span class="hc"><span class="h">H</span><span class="a">&amp;</span><span class="c">C</span></span></div><h2 class="script-title vn-script"><img class="ti" src="assets/our-album.png" alt="Our Album" width="195" height="37"></h2><div class="divider" aria-hidden="true"><span></span><svg viewBox="0 0 14 14"><path d="M7 1l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="currentColor"/></svg><span></span></div></div>
+    <div class="slider" aria-roledescription="carousel" aria-label="Album">
+      <ul class="track" id="slTrack">
+        <li class="sl" aria-roledescription="slide" aria-label="Picture 1 of 7"><img src="assets/photo-sunset.svg" alt="The couple at golden hour"></li>
+        <li class="sl" aria-roledescription="slide" aria-label="Picture 2 of 7"><img src="assets/photo-walk.svg" alt="Walking hand in hand"></li>
+        <li class="sl" aria-roledescription="slide" aria-label="Picture 3 of 7"><img src="assets/photo-arch.svg" alt="Under the flower arch"></li>
+        <li class="sl" aria-roledescription="slide" aria-label="Picture 4 of 7"><img src="assets/photo-bouquet.svg" alt="The bridal bouquet"></li>
+        <li class="sl" aria-roledescription="slide" aria-label="Picture 5 of 7"><img src="assets/photo-rings.svg" alt="The wedding rings"></li>
+        <li class="sl" aria-roledescription="slide" aria-label="Picture 6 of 7"><img src="assets/photo-cake.svg" alt="The wedding cake"></li>
+        <li class="sl" aria-roledescription="slide" aria-label="Picture 7 of 7"><img src="assets/photo-dance.svg" alt="The first dance"></li>
+      </ul>
+      <button type="button" class="sl-nav sl-prev" aria-label="Previous picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="sl-nav sl-next" aria-label="Next picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="dots"><button type="button" class="dot" aria-label="Show picture 1"></button><button type="button" class="dot" aria-label="Show picture 2"></button><button type="button" class="dot" aria-label="Show picture 3"></button><button type="button" class="dot" aria-label="Show picture 4"></button><button type="button" class="dot" aria-label="Show picture 5"></button><button type="button" class="dot" aria-label="Show picture 6"></button><button type="button" class="dot" aria-label="Show picture 7"></button></div>
+    </div>
+  </section>
+
+  <section class="page wishes" aria-label="RSVP">
+    <img class="line-hyd" src="assets/line-flowers.webp" alt="">
+    <div class="hc-crest mono-dark small" role="img" aria-label="H and C monogram"><img src="assets/crest-burgundy.webp" alt=""><span class="hc"><span class="h">H</span><span class="a">&amp;</span><span class="c">C</span></span></div><header><span class="caps"><span class="tx">Send your wishes</span></span><span class="script"><span class="tx">to the happy couple</span></span></header><div class="divider" aria-hidden="true"><span></span><svg viewBox="0 0 14 14"><path d="M7 1l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="currentColor"/></svg><span></span></div>
+    <form id="wishForm">
+      <label><span class="vh">Your name</span><input id="wName" name="name" required maxlength="60" autocomplete="name" placeholder="Your name"></label>
+      <label><span class="vh">Your message</span><textarea id="wMsg" name="msg" required maxlength="500" placeholder="Write a message to the couple"></textarea></label>
+      <label><span class="vh">Will you be there?</span><select id="wCome" name="come" required><option value="" disabled selected>Will you be there?</option><option value="yes">Yes, I'll be there!</option><option value="no">Sorry, I can't make it</option></select></label>
+      <button type="submit">SEND RSVP</button>
+    </form>
+    <p class="thanks" id="wishThanks" aria-live="polite"></p>
+  </section>
+
+  <section class="page lace end-page" aria-label="Thank you">
+    <div class="thankyou">
+      <img class="water" src="assets/hydrangea.webp" alt="">
+      <h2 class="script-title vn-script"><img class="ti" src="assets/thank-you.png" alt="Thank you" width="174" height="53"></h2><div class="divider" aria-hidden="true"><span></span><svg viewBox="0 0 14 14"><path d="M7 1l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="currentColor"/></svg><span></span></div>
+      <p class="body">Your presence means the world to us and our families. Thank you for being part of our special day.</p>
+      <p class="sig"><span class="tx">Henry &amp; Clara</span></p>
+      <div class="hc-crest mono-light big" role="img" aria-label="H and C monogram"><img src="assets/crest-ivory.webp" alt=""><span class="hc"><span class="h">H</span><span class="a">&amp;</span><span class="c">C</span></span></div>
+      <p class="end-date" data-date></p>
+    </div>
+    <p class="demo-tag">Portfolio demo. The couple, families and venue are fictional.</p>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

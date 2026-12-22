@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guest link maker</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}
+body{margin:0;background:#f6f1ea;color:#3a161d;font:16px/1.5 Georgia,serif}
+main{max-width:560px;margin:0 auto;padding:32px 20px}
+h1{font-size:32px;font-weight:500;margin:0 0 6px;color:#4b1e26}
+label{display:block;margin:18px 0 6px;font-weight:600}
+textarea,select{width:100%;font:inherit;padding:12px;border:1px solid #a98a82;border-radius:12px;background:#fff;color:inherit}
+textarea{min-height:130px}
+button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#4b1e26;color:#fff;font:inherit;cursor:pointer}
+ul{list-style:none;padding:0;margin:20px 0}li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #d8ccb9}
+li a{flex:1;min-width:0;color:#4b1e26;overflow-wrap:anywhere}
+:focus-visible{outline:2px solid #8e9475;outline-offset:2px}
+</style>
+</head>
+<body><main>
+<h1>Guest link maker</h1>
+<p>One name per line. Each guest gets an invitation with their own name on it.</p>
+<label for="names">Guest names</label><textarea id="names">Emma Clarke
+The Bennett family</textarea>
+<label for="invite">Invitation</label><select id="invite"><option value="ceremony">Ceremony and reception</option><option value="dinner">Welcome dinner</option></select>
+<ul id="links" aria-live="polite"></ul>
+</main>
+<script>
+const names = document.getElementById("names"), invite = document.getElementById("invite"), list = document.getElementById("links");
+function draw() {
+  list.textContent = "";
+  names.value.split("\n").map((n) => n.trim()).filter(Boolean).forEach((name) => {
+    const url = new URL("index.html", location.href);
+    url.search = new URLSearchParams({ invite: invite.value, name });
+    const li = document.createElement("li"), a = document.createElement("a"), b = document.createElement("button");
+    a.href = url; a.textContent = name; b.type = "button"; b.textContent = "Copy link";
+    b.onclick = () => navigator.clipboard.writeText(url.href).then(() => { b.textContent = "Copied"; }, () => { a.textContent = url.href; });
+    li.append(a, b); list.append(li);
+  });
+}
+names.oninput = invite.onchange = draw; draw();
+</script></body></html>
