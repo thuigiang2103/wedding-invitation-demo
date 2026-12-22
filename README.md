@@ -1,5 +1,7 @@
 # Online wedding invitation (demo)
 
+**Live demo:** https://thuigiang2103.github.io/wedding-invitation-demo/?name=Emma%20Clarke
+
 A mobile-first wedding invitation with an opening animation, personal guest links, countdown, schedule, photo carousel and RSVP form. Plain HTML, CSS and JavaScript, no build step.
 
 This is an English demo of an invitation I made for a real wedding. The couple, families, venue and pictures here are fictional.
